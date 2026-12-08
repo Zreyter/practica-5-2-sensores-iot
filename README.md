@@ -83,7 +83,7 @@ Si `acceleration` no existe, se valida gravedad en reposo: magnitud y proyecció
 | `ws-client.js` | Observador WSS autenticado; nunca controla hardware |
 | `ui.js` | Render mediante `textContent`, lecturas y consola |
 
-Los motores reciben muestras/configuración y devuelven acciones simbólicas. No conocen DOM, URL ni IDs. `CommandController` recibe un adaptador `send(action, mode)` por inyección; expone `iniciar`, `detener` y `actualizar`. Se puede sustituir el adaptador para reutilizar el cliente de CONTROL. No duplicar rutas en esos motores ni acoplarlos al joystick.
+Los motores reciben muestras/configuración y devuelven acciones simbólicas. No conocen DOM, URL ni IDs. `CommandController` recibe un adaptador `send(action, mode)` por inyección; expone `iniciar`, `detener` y `actualizar`. Se puede sustituir el adaptador para reutilizar el cliente de CONTROL. El registro REST reutiliza una adaptación de `control-iot/js/practice-control.js` de `api-vehiculo-iot` (revisión `e683028`). Conserva su cola de escrituras y la correlación HTTP/WSS. El adaptador de sensores resuelve los comandos con los nombres e IDs del catálogo. Los motores siguen independientes del joystick.
 
 Para integración posterior: selector **exclusivo** entre joystick, cámara y sensores. Al cambiar, desarmar, esperar la petición STOP de la fuente previa, invalidar callbacks pendientes, dar de baja sus listeners, y exigir habilitación manual y neutral de la nueva fuente. No copiar el cliente Fetch si CONTROL ya lo proporciona: adaptar `send` y recepción de eventos. Esta integración está documentada; no se realizó en CONTROL.
 

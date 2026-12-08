@@ -1,9 +1,14 @@
-export class ApiClient {
-  constructor(base,vehicle,token,timeout=6000,report=()=>{}) {
+import { PracticeControl } from './practice-control.js';
+
+export class ApiClient extends EventTarget {
+  constructor(base,vehicle,token,timeout=6000,report=()=>{},receipt={}) {
+    super();
     const url=new URL(base);
     if(url.protocol!=='https:' || url.username || url.password || url.search || url.hash) throw Error('La API requiere origen HTTPS sin credenciales.');
     if(!Number.isSafeInteger(vehicle)||vehicle<=0)throw Error('Vehículo inválido.');
     Object.assign(this,{base:url.origin,vehicle,token,timeout,report});this.catalog=new Map();
+    this.control = new PracticeControl(this, receipt, vehicle, code => this.catalog.get(code));
+    this.control.enabled = true;
   }
   async request(path,method='GET',body) {
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),this.timeout);
@@ -38,9 +43,15 @@ export class ApiClient {
     }
     return {vehicle,commands:[...this.catalog.values()]};
   }
+  post(path, body) {
+    return this.request(path, 'POST', body);
+  }
+
+  observe(event) {
+    this.dispatchEvent(new CustomEvent('vehicle', { detail: event }));
+  }
+
   async sendCode(code) {
-    const row=this.catalog.get(code);
-    if(!row)throw Error('Bloqueo: código '+code+' ausente del catálogo activo.');
-    return this.request(`/vehiculos/${this.vehicle}/movimientos`,'POST',{id_comando:row.id_comando,origen:'Sensores 5.2'});
+    return this.control.move(code);
   }
 }
