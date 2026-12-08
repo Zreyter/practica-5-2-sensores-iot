@@ -33,6 +33,7 @@ const sensors=new SensorManager(onOrientation,onMotion,message=>{
   neutral=null;ui.status('neutral','Neutral inválida: vuelve a calibrar');fault(message);
 });
 const ws=new WsClient(event=>{
+  api?.observe(event);
   const text=[event.tipo,event.id_vehiculo!==undefined?'vehículo '+event.id_vehiculo:'',event.codigo!==null&&event.codigo!==undefined?'código '+event.codigo:'',event.id_comando?'ID '+event.id_comando:'',event.marca_temporal||''].filter(Boolean).join(' · ');
   ui.status('last-event',text);ui.log('WSS · '+text);
   if(event.ejecucion_fisica_confirmada===true)ui.log('El evento declara confirmación física; esta práctica solo utiliza registro.');
@@ -153,7 +154,7 @@ $('connect-form').onsubmit=async e=>{
         ui.status('http',`HTTP ${receipt.status} · aceptado por API; sin confirmación física`);
         const data=receipt.data;ui.log(`REST · ${receipt.status} · vehículo ${data.id_vehiculo} · código ${data.codigo} · ID ${data.id_comando} · ${data.marca_temporal}`);
       }
-    });
+    }, $('control-receipt'));
     const result=await client.load();if(generation!==linkGeneration)return;
     api=client;catalog=result.commands;restReady=true;$('mapping-confirmed').checked=false;
     $('swagger').href=api.base+'/docs';
