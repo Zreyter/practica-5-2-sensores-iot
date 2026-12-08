@@ -1,0 +1,8 @@
+.env*
+!.env.example
+node_modules/
+*.pem
+*.key
+*.log
+test-results/
+__pycache__/
