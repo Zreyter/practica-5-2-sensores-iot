@@ -4,7 +4,7 @@ Aplicación independiente para interpretar orientación, rotación y sacudidas d
 
 ## Estado real de la entrega
 
-Código, simulación y pruebas automáticas disponibles en el repositorio independiente `Zreyter/practica-5-2-sensores-iot`. Publicación de GitHub Pages en preparación; no confundir disponibilidad del código con validación en teléfono o AWS. Se incluye `scripts/publicar.sh` para mantener el proyecto desde una cuenta autenticada.
+Código, simulación y pruebas automáticas disponibles en el repositorio independiente `Zreyter/practica-5-2-sensores-iot`. Sitio publicado y comprobado en HTTPS: [abrir SensorLab](https://zreyter.github.io/practica-5-2-sensores-iot/). [Repositorio](https://github.com/Zreyter/practica-5-2-sensores-iot). Se verificaron visualización de escritorio, simulación, calibración, armado local y desarme al liberar habilitación en el sitio publicado. No confundir esas comprobaciones con validación en teléfono o AWS. Se incluye `scripts/publicar.sh` para mantener el proyecto desde una cuenta autenticada.
 
 No se ha hecho una prueba física con teléfono, ni una sesión externa de Postman, ni una consulta autenticada al catálogo de AWS. No declarar esos puntos aprobados. La API pública no respondió desde este entorno durante la preparación; eso no prueba que esté apagada. Los contratos se revisaron en el repositorio público `Zreyter/api-vehiculo-iot`, revisión `e6830289885ff20dbe7ad8836188041d308bc3c2`.
 
